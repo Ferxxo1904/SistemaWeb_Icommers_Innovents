@@ -1,0 +1,580 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="InnovVentas ofrece productos tecnológicos originales, envíos a todo el Perú, soporte 24/7 y asistente virtual integrado con Azure.">
+<title>InnovVentas – Tecnología que transforma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #0a1628;
+    --azul-medio: #112244;
+    --acento: #00c6ff;
+    --acento2: #0072ff;
+    --blanco: #f4f8ff;
+    --gris: #8899bb;
+    --tarjeta: #0d1f3c;
+    --sombra: 0 8px 32px rgba(0,198,255,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--azul);
+    color: var(--blanco);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,198,255,0.12);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gris); text-decoration: none;
+    font-size: .95rem; font-weight: 500; letter-spacing: .02em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--acento); }
+  .nav-cta {
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    color: var(--azul) !important; font-weight: 700 !important;
+    padding: .45rem 1.2rem; border-radius: 50px;
+    transition: opacity .2s !important;
+  }
+  .nav-cta:hover { opacity: .85; }
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,114,255,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,198,255,0.10) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: .06;
+    background-image: linear-gradient(rgba(0,198,255,.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,198,255,.5) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 600px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,198,255,0.12); border: 1px solid rgba(0,198,255,0.3);
+    padding: .35rem 1rem; border-radius: 50px; font-size: .82rem;
+    color: var(--acento); font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--acento); display: block; animation: pulse 1.5s infinite; }
+  h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.08; letter-spacing: -2px;
+    margin-bottom: 1.3rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 .highlight {
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-desc {
+    color: var(--gris); font-size: 1.1rem; line-height: 1.7; max-width: 520px;
+    margin-bottom: 2.2rem;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    color: var(--azul); font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem; padding: .85rem 2rem;
+    border-radius: 50px; border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,198,255,0.3); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.06); color: var(--blanco);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 1rem; padding: .85rem 2rem; border-radius: 50px;
+    cursor: pointer; transition: border-color .2s, background .2s;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .btn-secondary:hover { border-color: var(--acento); background: rgba(0,198,255,0.12); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 3rem;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--acento); }
+  .stat-lbl { font-size: .82rem; color: var(--gris); letter-spacing: .04em; margin-top: .35rem; }
+  /* ── SECTIONS ── */
+  main section { padding: 4.5rem 3rem; }
+  .section-label {
+    font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--acento); font-weight: 700; margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; letter-spacing: -1px; margin-bottom: 2rem;
+  }
+  .productos-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: var(--tarjeta); border-radius: 18px;
+    border: 1px solid rgba(0,198,255,0.10);
+    padding: 1.6rem; transition: transform .25s, border-color .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    opacity: 0; transition: opacity .3s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(0,198,255,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+  .card:hover::before { opacity: 1; }
+  .card-emoji { font-size: 2.3rem; margin-bottom: .85rem; }
+  .card-cat { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acento); font-weight: 700; margin-bottom: .5rem; }
+  .card-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: .55rem; }
+  .card-desc { font-size: .88rem; color: var(--gris); line-height: 1.6; margin-bottom: 1.2rem; min-height: 3.2rem; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .price { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--acento); }
+  .add-btn {
+    background: rgba(0,198,255,0.12); border: 1px solid rgba(0,198,255,0.28);
+    color: var(--acento); border-radius: 12px; padding: .5rem 1rem;
+    font-size: .84rem; font-weight: 600; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .add-btn:hover { background: rgba(0,198,255,0.25); transform: translateY(-1px); }
+  .features {
+    background: linear-gradient(135deg, #0d1f3c 0%, #0a1628 100%);
+  }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+  .feat-card {
+    background: rgba(0,198,255,0.05); border: 1px solid rgba(0,198,255,0.12);
+    border-radius: 16px; padding: 1.5rem; text-align: center;
+  }
+  .feat-icon { font-size: 2rem; margin-bottom: .8rem; }
+  .feat-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: .45rem; }
+  .feat-desc { font-size: .85rem; color: var(--gris); line-height: 1.7; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .about-text {
+    display: grid; gap: 1rem; color: var(--gris);
+    line-height: 1.8;
+  }
+  .about-item {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 1.3rem;
+  }
+  .about-item h3 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: .5rem;
+    color: var(--blanco);
+  }
+  .about-item p { font-size: .9rem; color: var(--gris); line-height: 1.7; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 240px; gap: 1.5rem;
+    align-items: start;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px; padding: 1.6rem;
+  }
+  .contact-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: 1rem; color: var(--blanco); }
+  .contact-card p, .contact-card a { color: var(--gris); font-size: .92rem; line-height: 1.8; text-decoration: none; }
+  .contact-card a:hover { color: var(--acento); }
+  /* ── FOOTER ── */
+  footer {
+    background: #060e1c; padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: .75rem; border-top: 1px solid rgba(0,198,255,0.10);
+    font-size: .88rem; color: var(--gris);
+  }
+  /* ── CHAT BUTTON ── */
+  #chat-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--acento), var(--acento2));
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(0,198,255,0.5);
+    transition: transform .2s, box-shadow .2s;
+    animation: fadeUp .5s 1s ease both;
+  }
+  #chat-btn:hover { transform: scale(1.08); box-shadow: 0 8px 32px rgba(0,198,255,0.6); }
+  #chat-btn svg { width: 28px; height: 28px; fill: white; }
+  .chat-pulse {
+    position: absolute; top: -2px; right: -2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #00e676; border: 2px solid var(--azul);
+    animation: pulse 1.5s infinite;
+  }
+  /* ── CHAT WINDOW ── */
+  #chat-window {
+    position: fixed; bottom: 6.5rem; right: 2rem; z-index: 998;
+    width: min(100%, 380px); height: 520px; border-radius: 22px;
+    overflow: hidden;
+    box-shadow:
+      0 16px 48px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(0,198,255,0.2),
+      0 0 60px rgba(0,198,255,0.08);
+    display: none; flex-direction: column;
+    animation: slideUp .3s ease;
+    background: var(--azul);
+  }
+  #chat-window.open { display: flex; }
+  /* Chat header */
+  .chat-header {
+    background: linear-gradient(135deg, var(--acento2), var(--acento));
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: .8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .chat-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .chat-avatar {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .chat-info h4 {
+    font-family: 'Syne', sans-serif; font-size: .95rem;
+    font-weight: 700; color: white; margin: 0;
+  }
+  .chat-info span { font-size: .76rem; color: rgba(255,255,255,0.85); }
+  .chat-close {
+    margin-left: auto; background: rgba(255,255,255,0.15);
+    border: none; color: white; cursor: pointer;
+    font-size: 1rem; opacity: .9;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, opacity .2s;
+  }
+  .chat-close:hover { opacity: 1; background: rgba(255,255,255,0.25); }
+  /* Webchat container - dark theme overrides */
+  #webchat-container {
+    flex: 1;
+    overflow: hidden;
+  }
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 2rem; }
+    .hero { padding: 6.5rem 2rem 3rem; }
+    .hero-content { max-width: 100%; }
+    .hero-desc { max-width: 100%; }
+    main section { padding: 3.5rem 2rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem; justify-content: center; text-align: center; }
+  }
+  @media (max-width: 700px) {
+    nav { flex-direction: column; align-items: stretch; gap: 1rem; }
+    .nav-links { justify-content: center; flex-wrap: wrap; gap: 1rem; }
+    .hero { padding: 5.5rem 1.5rem 2.5rem; }
+    .hero-btns { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    .hero-stats { justify-content: space-between; gap: 1rem; }
+    .productos-grid, .features-grid { grid-template-columns: 1fr; }
+    #chat-window { right: 1rem; left: 1rem; width: auto; }
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.6; transform:scale(1.15); } }
+  @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+<nav aria-label="Navegación principal">
+  <div class="logo">InnovVentas</div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+  </ul>
+</nav>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span></span> Tecnología de última generación</div>
+      <h1 id="hero-title">Soluciones tecnológicas que <span class="highlight">aceleran</span> tu crecimiento</h1>
+      <p class="hero-desc">InnovVentas trae productos originales, envíos a todo el Perú y soporte 24/7 junto a un asistente virtual integrado para responder tus dudas en tiempo real.</p>
+      <div class="hero-btns">
+        <a href="#productos" class="btn-primary">Ver productos</a>
+        <a href="#contacto" class="btn-secondary">Preguntar ahora</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">+5K</div><div class="stat-lbl">Clientes satisfechos</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-lbl">Opiniones positivas</div></div>
+        <div><div class="stat-num">24/7</div><div class="stat-lbl">Asistencia activa</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="productos">
+    <div class="section-label">Catálogo</div>
+    <div class="section-title">Productos destacados</div>
+    <div class="productos-grid">
+      <div class="card">
+        <div class="card-emoji">💻</div>
+        <div class="card-cat">Laptops</div>
+        <div class="card-name">UltraBook Pro 15</div>
+        <div class="card-desc">Intel Core i7, 16GB RAM, SSD 512GB y pantalla Full HD para productividad sin límites.</div>
+        <div class="card-footer"><span class="price">S/ 3,499</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">📱</div>
+        <div class="card-cat">Smartphones</div>
+        <div class="card-name">Galaxy X Pro</div>
+        <div class="card-desc">Pantalla AMOLED de 6.7", 256GB, cámara 108MP y batería de larga duración.</div>
+        <div class="card-footer"><span class="price">S/ 2,199</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🖥️</div>
+        <div class="card-cat">Monitores</div>
+        <div class="card-name">ViewPro 27" 4K</div>
+        <div class="card-desc">Panel IPS 4K UHD, 144Hz y HDR para una experiencia visual de alto nivel.</div>
+        <div class="card-footer"><span class="price">S/ 1,849</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🎧</div>
+        <div class="card-cat">Audio</div>
+        <div class="card-name">SoundMax ANC</div>
+        <div class="card-desc">Auriculares con cancelación de ruido, 40h de batería y conectividad Bluetooth 5.3.</div>
+        <div class="card-footer"><span class="price">S/ 499</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">⌨️</div>
+        <div class="card-cat">Periféricos</div>
+        <div class="card-name">MechKeys RGB</div>
+        <div class="card-desc">Teclado mecánico con switches Cherry MX Red y retroiluminación RGB personalizable.</div>
+        <div class="card-footer"><span class="price">S/ 359</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">📷</div>
+        <div class="card-cat">Fotografía</div>
+        <div class="card-name">CamPro 4K</div>
+        <div class="card-desc">Cámara web 4K con micrófono integrado, ideal para streaming y videollamadas.</div>
+        <div class="card-footer"><span class="price">S/ 289</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🖨️</div>
+        <div class="card-cat">Oficina</div>
+        <div class="card-name">PrintJet Color</div>
+        <div class="card-desc">Impresora multifuncional con WiFi y calidad de impresión profesional.</div>
+        <div class="card-footer"><span class="price">S/ 649</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🔋</div>
+        <div class="card-cat">Accesorios</div>
+        <div class="card-name">PowerBank 20K</div>
+        <div class="card-desc">Batería portátil 20,000mAh con carga rápida 65W para móviles y laptops.</div>
+        <div class="card-footer"><span class="price">S/ 189</span><button class="add-btn">+ Agregar</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="features" id="servicios">
+    <div class="section-label">¿Por qué elegirnos?</div>
+    <div class="section-title">Ventajas InnovVentas</div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon">🚚</div><div class="feat-title">Envío rápido</div><div class="feat-desc">Envíos seguros a todo el Perú con seguimiento y despacho priorizado.</div></div>
+      <div class="feat-card"><div class="feat-icon">🛡️</div><div class="feat-title">Garantía real</div><div class="feat-desc">Todos los productos cuentan con garantía mínima de 12 meses.</div></div>
+      <div class="feat-card"><div class="feat-icon">💳</div><div class="feat-title">Pagos seguros</div><div class="feat-desc">Aceptamos Visa, Mastercard, Yape, Plin y transferencia bancaria.</div></div>
+      <div class="feat-card"><div class="feat-icon">🤖</div><div class="feat-title">Bot 24/7</div><div class="feat-desc">Asistente virtual integrado listo para responder tus consultas en todo momento.</div></div>
+      <div class="feat-card"><div class="feat-icon">↩️</div><div class="feat-title">Devoluciones fáciles</div><div class="feat-desc">30 días para cambios o devoluciones sin trámites complicados.</div></div>
+      <div class="feat-card"><div class="feat-icon">🏆</div><div class="feat-title">Solo originales</div><div class="feat-desc">Productos 100% originales, con factura y soporte técnico local.</div></div>
+    </div>
+  </section>
+  <section id="nosotros">
+    <div class="section-label">Quiénes somos</div>
+    <div class="section-title">Una tienda pensada para tu negocio y tu hogar</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>InnovVentas ofrece soluciones tecnológicas con enfoque local. Nuestro objetivo es ayudarte a encontrar los equipos adecuados para tus proyectos, con claridad en precios, envíos y soporte.</p>
+        <p>Desde Lima hasta provincias, trabajamos con marcas reconocidas y logística confiable para que recibas tu pedido rápido y sin sorpresas.</p>
+      </div>
+      <div class="about-item">
+        <h3>Misión</h3>
+        <p>Acompañarte con tecnología accesible, asesoría cercana y servicios digitales pensados para emprendedores, profesionales y familias.</p>
+      </div>
+      <div class="about-item">
+        <h3>Visión</h3>
+        <p>Ser la opción tecnológica más confiable del Perú, con atención humana y herramientas digitales que facilitan la experiencia de compra.</p>
+      </div>
+      <div class="about-item">
+        <h3>Valores</h3>
+        <p>Calidad, transparencia y servicio. Cada producto y cada recomendación están diseñados para darte confianza desde el primer click.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contacto">
+    <div class="section-label">Contacto</div>
+    <div class="section-title">Hablemos de tu próximo proyecto</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Estamos listos para ayudarte</h3>
+        <p>Escríbenos a nuestro correo, llámanos o utiliza el asistente virtual para recibir atención inmediata.</p>
+        <p><strong>Email:</strong> <a href="mailto:soporte@innovventas.pe">soporte@innovventas.pe</a></p>
+        <p><strong>Teléfono:</strong> <a href="tel:+51999999999">+51 999 999 999</a></p>
+        <p><strong>Ubicación:</strong> Lima, Perú</p>
+      </div>
+      <div class="contact-card">
+        <h3>Chat integrado</h3>
+        <p>El asistente virtual está embebido en la web y ofrece respuestas sobre envíos, productos y soporte técnico.</p>
+        <p>Haz clic en el botón azul para abrir el chat y comenzar tu consulta.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="logo" style="font-size:1.2rem">InnovVentas</div>
+  <div>© 2026 InnovVentas. Todos los derechos reservados.</div>
+  <div>Lima, Perú &nbsp;|&nbsp; <a href="mailto:soporte@innovventas.pe">soporte@innovventas.pe</a></div>
+</footer>
+<!-- Chat FAB button -->
+<button id="chat-btn" onclick="toggleChat()" title="Abrir asistente virtual" aria-controls="chat-window" aria-expanded="false">
+  <div class="chat-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+  </svg>
+</button>
+<!-- Chat window -->
+<div id="chat-window" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-info">
+      <h4 id="chat-title">Asistente InnovVentas</h4>
+      <span>🟢 En línea ahora</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Cerrar asistente virtual">✕</button>
+  </div>
+  <!-- Web Chat SDK renders here instead of iframe -->
+  <div id="webchat-container"></div>
+</div>
+<!-- Bot Framework Web Chat SDK -->
+<script src="https://cdn.botframework.com/botframework-webchat/latest/webchat.js"></script>
+<script>
+  // ── Toggle chat window ──
+  function toggleChat() {
+    const windowEl = document.getElementById('chat-window');
+    const buttonEl = document.getElementById('chat-btn');
+    const isOpen = windowEl.classList.toggle('open');
+    buttonEl.setAttribute('aria-expanded', String(isOpen));
+    // Render Web Chat only once on first open
+    if (isOpen && !window.webchatRendered) {
+      renderWebChat();
+    }
+  }
+  // ── Render Web Chat with dark theme ──
+  function renderWebChat() {
+    const styleOptions = {
+      // ─ Root ─
+      rootHeight: '100%',
+      rootWidth: '100%',
+      // ─ Background ─
+      backgroundColor: '#0a1628',
+      // ─ Accent / brand ─
+      accent: '#00c6ff',
+      // ─ Chat bubbles ─
+      bubbleBackground: '#112244',
+      bubbleBorderColor: 'rgba(0, 198, 255, 0.15)',
+      bubbleBorderRadius: 14,
+      bubbleBorderWidth: 1,
+      bubbleTextColor: '#e0e8f5',
+      bubbleFromUserBackground: 'linear-gradient(135deg, #0072ff, #00c6ff)',
+      bubbleFromUserBorderColor: 'transparent',
+      bubbleFromUserBorderRadius: 14,
+      bubbleFromUserBorderWidth: 0,
+      bubbleFromUserTextColor: '#ffffff',
+      // ─ Avatar ─
+      botAvatarInitials: '🤖',
+      botAvatarBackgroundColor: 'rgba(0, 198, 255, 0.15)',
+      userAvatarInitials: '👤',
+      userAvatarBackgroundColor: 'rgba(0, 114, 255, 0.3)',
+      avatarBorderRadius: '50%',
+      avatarSize: 32,
+      // ─ Send box (input) ─
+      sendBoxBackground: '#0d1f3c',
+      sendBoxTextColor: '#f4f8ff',
+      sendBoxPlaceholderColor: '#5a6f8f',
+      sendBoxBorderTop: '1px solid rgba(0, 198, 255, 0.15)',
+      sendBoxButtonColor: '#00c6ff',
+      sendBoxButtonColorOnHover: '#0072ff',
+      sendBoxButtonColorOnFocus: '#0072ff',
+      sendBoxHeight: 48,
+      sendBoxBorderRadius: 0,
+      // ─ Suggested actions ─
+      suggestedActionBackground: 'rgba(0, 198, 255, 0.08)',
+      suggestedActionBorderColor: 'rgba(0, 198, 255, 0.3)',
+      suggestedActionBorderRadius: 20,
+      suggestedActionTextColor: '#00c6ff',
+      suggestedActionDisabledBackground: 'rgba(0, 198, 255, 0.04)',
+      suggestedActionDisabledBorderColor: 'rgba(0, 198, 255, 0.1)',
+      suggestedActionDisabledTextColor: '#5a6f8f',
+      suggestedActionHeight: 34,
+      // ─ Timestamp & grouping ─
+      timestampColor: '#5a6f8f',
+      groupTimestamp: 5000,
+      // ─ Scroll-to-bottom ─
+      newMessagesButtonFontSize: '85%',
+      // ─ Typing indicator ─
+      typingAnimationBackgroundImage: 'none',
+      typingAnimationHeight: 20,
+      // ─ Font ─
+      primaryFont: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      fontSizeSmall: '80%',
+      monospaceFont: "'Cascadia Code', 'Fira Code', monospace",
+      // ─ Padding / spacing ─
+      bubbleNubSize: 0,
+      bubbleFromUserNubSize: 0,
+      paddingRegular: 10,
+      // ─ Scroll ─
+      hideScrollToEndButton: false,
+      // ─ Transcript overlay ─
+      transcriptOverlayButtonBackground: 'rgba(0, 198, 255, 0.15)',
+      transcriptOverlayButtonColor: '#00c6ff',
+    };
+    window.WebChat.renderWebChat(
+      {
+        directLine: window.WebChat.createDirectLine({
+          secret: '5rHC09Tab5QIzMgpM6HesIm1mzdvCf6nQJv0avUuZr9DtihqBxL6JQQJ99CEACGhslBAArohAAABAZBS3iD5.xXGBXm5L5NQguu1axZn6624oTH3sVpG7CkFOiIATbKYUl0MMAqt8JQQJ99CEACGhslBAArohAAABAZBS2S3R'
+        }),
+        styleOptions: styleOptions,
+        locale: 'es-ES',
+      },
+      document.getElementById('webchat-container')
+    );
+    window.webchatRendered = true;
+  }
+</script>
+</body>
+</html>
